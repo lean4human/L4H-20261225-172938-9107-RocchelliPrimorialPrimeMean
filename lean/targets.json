@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-172938-9107-RocchelliPrimorialPrimeMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f2d83c3f7ac8cbeb26ce30c0acd8237b047f1bf59272a269e0e673e5f1106d81",
+      "source": {
+        "revision": "9c714db9258b55e886a9bd91e72f3b074d043753",
+        "path": "README.md",
+        "sha256": "b5bd5e2f89bd06f44b42aee97f036815de0933dcabf56cf88f36939bb3f6f142",
+        "authors": [
+          "Alain Rocchelli"
+        ],
+        "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines five through ten, the counting rule and the normalized partial sum conjecture on line ten.",
+        "prior_credit": "Alain Rocchelli proposed the normalized limit in October 2026 after giving a heuristic on Carlos Rivera’s Conjecture 113 page. Zihanbubu reduced it to auxiliary estimates. Stewasev and doncan-orozco supplied the weighting and squarefree density steps."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nWriting $\\gamma$ for the Euler–Mascheroni constant, is it true that\n$$\\lim_{N\\to\\infty}\\frac{\\sum_{n=1}^{N}a(n)}{\\sum_{n=1}^{N}\\log p_n}=\\frac{6e^\\gamma}{\\pi^2}\\,?$$",
+          "title": "Mean growth of prime sums of complementary primorial divisors",
+          "value": "The specified constant tests the proposed normalization without assuming a pointwise law for the counts."
+        },
+        "zh": {
+          "statement": "设 $p_n$ 是第 $n$ 个素数，其中 $p_1=2$。对 $n\\ge1$，令 $P_n=\\prod_{j=1}^n p_j$。记 $a(n)$ 为满足 $d<p_n$ 且 $P_n/d+d$ 为素数的 $P_n$ 的正因数 $d$ 的个数。\n\n用 $\\gamma$ 表示欧拉常数。是否有\n$$\\lim_{N\\to\\infty}\\frac{\\sum_{n=1}^{N}a(n)}{\\sum_{n=1}^{N}\\log p_n}=\\frac{6e^\\gamma}{\\pi^2}\\,?$$",
+          "title": "素数阶乘互补因数和为素数的计数的平均增长",
+          "value": "所给常数直接检验这一归一化方式，无须假定每一项都有相同形式的渐近估计。"
+        }
+      }
+    }
+  }
 }
