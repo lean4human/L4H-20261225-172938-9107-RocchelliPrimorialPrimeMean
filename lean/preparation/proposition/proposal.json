@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-th primorial",
+      "id": "product",
+      "lean_fragment": "∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d<prime(n)",
+      "id": "cutoff",
+      "lean_fragment": "Finset.range (lastPrime n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "divisor of P(n)",
+      "id": "divisor",
+      "lean_fragment": "0 < d ∧ d ∣ primeProduct n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d + P(n)/d",
+      "id": "sum",
+      "lean_fragment": "Nat.Prime (primeProduct n / d + d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Limit_{N->oo}",
+      "id": "limit",
+      "lean_fragment": "Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sum_{n=1..N} a(n)",
+      "id": "counts",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 N, (primeSumCount n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sum_{n=1..N} log(prime(n))",
+      "id": "logs",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 N, Real.log (lastPrime n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6*exp(gamma)/Pi^2",
+      "id": "constant",
+      "lean_fragment": "Filter.atTop (nhds (6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c714db9258b55e886a9bd91e72f3b074d043753",
+  "reading": {
+    "en": {
+      "contribution": "The specified constant tests the proposed normalization without assuming a pointwise law for the counts.",
+      "credit": "Alain Rocchelli proposed the normalized limit in October 2026 after giving a heuristic on Carlos Rivera’s Conjecture 113 page. Zihanbubu reduced it to auxiliary estimates. Stewasev and doncan-orozco supplied the weighting and squarefree density steps.",
+      "motivation": "How large is the total number of successful divisors relative to the sum of the logarithms of the primes?",
+      "statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nWriting $\\gamma$ for the Euler–Mascheroni constant, is it true that\n$$\\lim_{N\\to\\infty}\\frac{\\sum_{n=1}^{N}a(n)}{\\sum_{n=1}^{N}\\log p_n}=\\frac{6e^\\gamma}{\\pi^2}\\,?$$",
+      "title": "Mean growth of prime sums of complementary primorial divisors"
+    },
+    "zh": {
+      "contribution": "所给常数直接检验这一归一化方式，无须假定每一项都有相同形式的渐近估计。",
+      "credit": "Alain Rocchelli 在 Carlos Rivera 的第 113 号猜想页面给出启发式分析，于 2026 年 10 月提出此极限。Zihanbubu 将问题归约为若干估计。Stewasev 和 doncan-orozco 分别提交了加权步骤和无平方因子数密度的形式化。",
+      "motivation": "累计合格因数个数和前若干个素数的对数之和相比，怎样增长？",
+      "statement": "设 $p_n$ 是第 $n$ 个素数，其中 $p_1=2$。对 $n\\ge1$，令 $P_n=\\prod_{j=1}^n p_j$。记 $a(n)$ 为满足 $d<p_n$ 且 $P_n/d+d$ 为素数的 $P_n$ 的正因数 $d$ 的个数。\n\n用 $\\gamma$ 表示欧拉常数。是否有\n$$\\lim_{N\\to\\infty}\\frac{\\sum_{n=1}^{N}a(n)}{\\sum_{n=1}^{N}\\log p_n}=\\frac{6e^\\gamma}{\\pi^2}\\,?$$",
+      "title": "素数阶乘互补因数和为素数的计数的平均增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-172938-9107-RocchelliPrimorialPrimeMean",
+  "review_scope": {
+    "boundary_cases": "At every positive cutoff the denominator contains the logarithm of two and is positive. The value at cutoff zero has no effect on the limit.",
+    "correspondence": {
+      "conclusion": "The ratio of the two partial sums tends to six times the exponential of Euler’s constant divided by the square of pi.",
+      "correspondence": "The two sums use the same inclusive interval. Counts and primes are cast to real numbers before taking the quotient and logarithm. The limit is along natural number cutoffs.",
+      "definitions": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+      "hypotheses": "Positive integer cutoffs tending to infinity.",
+      "reviewer": "site-review-nEZnNIq3tlAk6kirnIVW-iHB-B-CI_UGFEvxOxT9R6Y",
+      "scope": "At every positive cutoff the denominator contains the logarithm of two and is positive. The value at cutoff zero has no effect on the limit.",
+      "source_statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nWriting $\\gamma$ for the Euler–Mascheroni constant, is it true that\n$$\\lim_{N\\to\\infty}\\frac{\\sum_{n=1}^{N}a(n)}{\\sum_{n=1}^{N}\\log p_n}=\\frac{6e^\\gamma}{\\pi^2}\\,?$$"
+    },
+    "dependencies": "Finite divisor counts, primes, inclusive sums, the natural logarithm, Euler’s constant, real exponential and limits.",
+    "domains": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+    "nonvacuity": "The first ratio is one divided by the natural logarithm of two.",
+    "preparer": "site-publication-9c714db9258b55e886a9bd91e72f3b074d043753",
+    "reviewer": "site-review-nEZnNIq3tlAk6kirnIVW-iHB-B-CI_UGFEvxOxT9R6Y",
+    "source_sha256": "b5bd5e2f89bd06f44b42aee97f036815de0933dcabf56cf88f36939bb3f6f142",
+    "target_digest": "f2d83c3f7ac8cbeb26ce30c0acd8237b047f1bf59272a269e0e673e5f1106d81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines five through ten, the counting rule and the normalized partial sum conjecture on line ten.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli proposed the normalized limit in October 2026 after giving a heuristic on Carlos Rivera’s Conjecture 113 page. Zihanbubu reduced it to auxiliary estimates. Stewasev and doncan-orozco supplied the weighting and squarefree density steps.",
+    "revision": "9c714db9258b55e886a9bd91e72f3b074d043753",
+    "sha256": "b5bd5e2f89bd06f44b42aee97f036815de0933dcabf56cf88f36939bb3f6f142"
+  },
+  "source_digest": "b5bd5e2f89bd06f44b42aee97f036815de0933dcabf56cf88f36939bb3f6f142",
+  "sources": {
+    "README.md": {
+      "sha256": "b5bd5e2f89bd06f44b42aee97f036815de0933dcabf56cf88f36939bb3f6f142"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nnoncomputable def lastPrime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (n - 1)\n\nnoncomputable def primeProduct (n : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i\n\nnoncomputable def primeSumCount (n : ℕ) : ℕ :=\n  ((Finset.range (lastPrime n)).filter fun d =>\n    0 < d ∧ d ∣ primeProduct n ∧ Nat.Prime (primeProduct n / d + d)).card\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun N : ℕ => (∑ n ∈ Finset.Icc 1 N, (primeSumCount n : ℝ)) /\n      (∑ n ∈ Finset.Icc 1 N, Real.log (lastPrime n : ℝ)))\n    Filter.atTop (nhds (6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "f2d83c3f7ac8cbeb26ce30c0acd8237b047f1bf59272a269e0e673e5f1106d81"
+  },
+  "target_id": "proposition"
+}
